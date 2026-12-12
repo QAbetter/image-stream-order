@@ -1,0 +1,35 @@
+{
+  "inputs": {
+    "mnist_s0_test.npz": "7f6d7ece6eaf0bed37ea00b0c8dd7c7597c7d4a8e35987ea39f642ad132e2332",
+    "mnist_s1_test.npz": "b84e73d22ccce31badd4bd16067fb2acfab5417e7edc86bc09abdb738d8eedb4",
+    "mnist_s2_test.npz": "7f53cba9f61c566bf96086ec535562cdbfab66f81f731f8127c1448316026d6d",
+    "mnist_s3_test.npz": "36cadefe1bff05ae439cad2306f8631722731041397007102111bedac3485a6d",
+    "mnist_s4_test.npz": "d4aac56c83c9cee318c9cdf9d47ad23fb6f710f9a930bf61d2f1514e81b0f841",
+    "fashion_s0_test.npz": "7509c0ade638d60428ea840d4591e7f45a925b323365328b14c53ed8ba9cc15a",
+    "fashion_s1_test.npz": "6dad63110138fc99579c4305506afed020f562b95ff8992e5a0c33d6ea05f398",
+    "fashion_s2_test.npz": "f8459f90b2a4c23201652be8f098fa0126864ae008f44565593526286a6f9930",
+    "fashion_s3_test.npz": "52311dbf123ea635c84de4ce19b9326390a86d451c217e20ec9a7152f54ccbce",
+    "fashion_s4_test.npz": "99d1f02c0430f347a3f45d24586ac7c9eef899e5eee1dfbf73275659bca3bac3"
+  },
+  "controller_design": "d41b9e43f5ca9c070e64e9741682789808e9a73a09f083957352150c80cb6f2e",
+  "split": "test",
+  "orders": 24,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rows": 26880,
+  "paired_rows": 13440,
+  "n_blocks": 196,
+  "block_size": 50,
+  "storage": "blocks.npz indexed by summary.csv zero-based row_id. Unpack mask_packed with np.unpackbits(row, bitorder='little', count=T*B) and reshape (T,B) for admissions in arrival order. Recover image IDs from make_orders and score archives.",
+  "outputs": {
+    "summary.csv": "ee3f4171f27bff32acf4401b934fbf5fbd3c97e8e978d317994c4e04388aba3b",
+    "paired.csv": "c626de8eb5e409971ac3b6a37b1a999713825e98c6b394147621e4af2554ff3c",
+    "blocks.npz": "26ebe2be60a6ee929f1990e0bb927ec6f37d900e310a9e5d81bd3f40d14dd359",
+    "blocks_order0.csv": "d9b7da94511fba2e5203b2a293298924678a65cb41df37471326234faa422b2a"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "mnist_s0_val.npz": "350fe19395b8f72879b3ead6ca15d22a40682b6cab52c7c1706280257298bca9",
+    "fashion_s0_val.npz": "839d3f2ef832c35576cea7d47309b53ee975ce77839a866a0c9b41a880d608ea"
+  },
+  "controller_design": "d41b9e43f5ca9c070e64e9741682789808e9a73a09f083957352150c80cb6f2e",
+  "split": "val",
+  "orders": 2,
+  "seeds": [
+    0
+  ],
+  "rows": 448,
+  "paired_rows": 224,
+  "n_blocks": 98,
+  "block_size": 50,
+  "storage": "blocks.npz indexed by summary.csv zero-based row_id. Unpack mask_packed with np.unpackbits(row, bitorder='little', count=T*B) and reshape (T,B) for admissions in arrival order. Recover image IDs from make_orders and score archives.",
+  "outputs": {
+    "summary.csv": "cde46a5f54529407cb5d93154d04bcd33375840204152e9839c5cca5e2946126",
+    "paired.csv": "cb530144eda0828f4040a284cf09860f7b97975541f762052fdf620f90715da8",
+    "blocks.npz": "b47a719c1bd18f2a918dcb74633122cd50d14f1ac2e21f80bb7d48941075c1b4",
+    "blocks_order0.csv": "247f7c3afaf4584ca310483f9f1687a45afdb4aeeaa607e4bcfdc4932c86e088"
+  }
+}

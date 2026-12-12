@@ -1,0 +1,23 @@
+{
+  "split": "val",
+  "input_sha256": {
+    "controller/val/summary.csv": "181731e64472244578f6a1391bcb423069c4b605f66d8cfd79e7ac3c4dbd1736",
+    "controller/val/paired.csv": "3cc59a4dd53dd7db171ada3010abd481c18c8ec5c7c9fb20dd7d17e41dbf8acf",
+    "controller/val/timing.json": "86132a62ddddab94da81a72955e67386072b5a173b503909b898f4fb76d01ff5",
+    "configs/controllers.json": "d41b9e43f5ca9c070e64e9741682789808e9a73a09f083957352150c80cb6f2e",
+    "research_logs/STATISTICAL_PLAN.md": "302d64b18a0aff619f631f604cb66073683b752702b1830a18f24e7937e3f3ce",
+    "research_logs/STATISTICAL_ADDENDUM.md": "7c063a41b54b31716074c9aeea9f7d7cf7def8e93daf450c90c40fceb3493497",
+    "scripts/analyze.py": "aa14e93ca56972d5ea02e3224e96ac1b421742e1e3b0fbb6006f0446a0165121"
+  },
+  "stream_count": 26880,
+  "matched_pairs": 13440,
+  "n_per_stream": 4900,
+  "n_order_draws": 24,
+  "n_primary_contrasts": 4,
+  "zero_admissions": 0,
+  "fixed_flips": 0,
+  "min_cancellation": 0.0,
+  "exceedances_3sd": 0,
+  "draws_excluded": 0,
+  "checks": "passed"
+}

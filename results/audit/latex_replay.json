@@ -1,0 +1,41 @@
+{
+  "scope": "Independent fresh compile from paper_source.zip; exact text and raster comparisons use the local TeX and Poppler versions. No external portability claim.",
+  "source_entries": 37,
+  "paper_source_sha256": "f62ea2479b3b593d1cdb254dbdb699c89a17452f6079c7d568e526197389a11b",
+  "documents": {
+    "paper.pdf": {
+      "released_sha256": "9ef9474174e73a06411038b5da8ad898cd55e8f5f8e49d797f4820fee891b0a2",
+      "recompile_sha256": "9ef9474174e73a06411038b5da8ad898cd55e8f5f8e49d797f4820fee891b0a2",
+      "byte_identical": true,
+      "text_identical": true,
+      "pages": 7,
+      "embedded_fonts": 21,
+      "page_rasters_identical_at_dpi": 96,
+      "page_sha256": [
+        "d8e272e5225be40b1347c9499675b62a455500d1bbbc872b1b94dd60325a086f",
+        "87a1aad2fe04140ddcdfa2edc0ef31d3359977f3e9e15edfc6a20e77c39033b0",
+        "9b8236e209c4c028f7aac1da625bb0e64e528c295bce05a0a7a1e457f5f3f515",
+        "bb2fb0dea9f56c3713c99be44f188f15d58e17fda7732be4fa649497d7a2524d",
+        "9079a08c9bb3e94a00838b2c01d10571d58620e5b2bfcc9649f617fa386bd10f",
+        "6f5074e56643470f5014e747159fe818fcff4c9e68ce66d361eba0b5db7b8c10",
+        "2fe9fc76cf7f8d1a9724d7ea44dcb8de790fe75c3baacaa7fa3c6f1c0daa95e4"
+      ]
+    },
+    "supplementary.pdf": {
+      "released_sha256": "eb58c7d6e0f3f5e3569e4d013a550429e9cc2d0b540219399079221941f64396",
+      "recompile_sha256": "eb58c7d6e0f3f5e3569e4d013a550429e9cc2d0b540219399079221941f64396",
+      "byte_identical": true,
+      "text_identical": true,
+      "pages": 4,
+      "embedded_fonts": 16,
+      "page_rasters_identical_at_dpi": 96,
+      "page_sha256": [
+        "e5dc369e3fb457513d5613c0504806b53ef4bb8f2706e2844c8fcde189cf2a8a",
+        "f5bb523fa6ab3ecbe189e83978a5b4e267533015789c95d6760e589adca89d2a",
+        "cb88db49f01c3007cc37ad11d41649d9c4d18f2d2bf396b37427e7fbd7e7f20d",
+        "6fa672492dbbadd16fc61b1a7eb7c3a49657792b7f6dde6f05a5d0b22362f5c0"
+      ]
+    }
+  },
+  "status": "passed"
+}

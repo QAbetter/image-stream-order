@@ -1,0 +1,36 @@
+{
+  "description": "Frozen, clean-only 28x28 CNN. Validation and official test sets are never training data.",
+  "datasets": ["mnist", "fashion"],
+  "seeds": [0,1,2,3,4],
+  "split_seed": 73109,
+  "val_n": 5000,
+  "cal_n": 5000,
+  "view_seed": 215289,
+  "conditions": ["clean","noise1","noise2","blur1","blur2","translate1","translate2"],
+  "gaussian_noise_sigma": [0.15,0.35],
+  "gaussian_blur_sigma": [1.0,2.0],
+  "translation_px": [2,5],
+  "training": {"epochs": 4,"batch":256,"lr":0.003,"weight_decay":0.0001,"channels":[8,16],"hidden":48,"threads":1},
+  "pilot": {"seed":0,"train_n":5000,"epochs":1},
+  "timing": {"warmup":5,"repeats":31,"batch":50},
+  "sources": {
+    "mnist": {
+      "mirrors":["https://storage.googleapis.com/cvdf-datasets/mnist/","https://ossci-datasets.s3.amazonaws.com/mnist/"],
+      "sha256": {
+        "train-images-idx3-ubyte.gz":"440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+        "train-labels-idx1-ubyte.gz":"3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+        "t10k-images-idx3-ubyte.gz":"8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+        "t10k-labels-idx1-ubyte.gz":"f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6"
+      }
+    },
+    "fashion": {
+      "mirrors":["https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/"],
+      "sha256": {
+        "train-images-idx3-ubyte.gz":"3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+        "train-labels-idx1-ubyte.gz":"a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+        "t10k-images-idx3-ubyte.gz":"346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+        "t10k-labels-idx1-ubyte.gz":"67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+      }
+    }
+  }
+}

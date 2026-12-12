@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "scope": "Printed numbers in mapped TeX table rows and result macros; does not certify prose, citations, figures or rendered layout.",
+  "printed_by_table": {
+    "main": 96,
+    "transport": 48,
+    "flips": 72,
+    "whole": 56,
+    "onset": 24,
+    "timing": 24,
+    "ablation": 36,
+    "strata": 132,
+    "accuracy": 28,
+    "view": 21,
+    "comparisons": 32
+  },
+  "total_table_numbers": 569,
+  "macro_count": 23,
+  "input_tex_sha256": {
+    "main.tex": "3491b876a0815a7c2cb387a4739f035445b5c749339581773a2fa5683f96cd5f",
+    "transport.tex": "ea0245014fcaee1941309fcf14b75cbcdab7d0434d29a5d04fecad05e2df4b86",
+    "flips.tex": "42e8f449490300af1589b85e5cf361c6d859686167fac9c3320edc758df8cd53",
+    "whole.tex": "5dcc8bf5eea49721a5bb9c23a8922801fdc6f644a1eeecd908a5450ba95edef1",
+    "onset.tex": "f604577680a53053290a8ed7976b57d7497a23a27eb6fe2e418f3a75850b0c95",
+    "timing.tex": "9e4bf82bdf4055be6f355040805b5b417567a018c679c6462e7b4b9e7a4cacd2",
+    "ablation.tex": "fa287acd8c9ca8814f4fe73d2818df44ea78578e4722ea87e9488b68d4847499",
+    "strata.tex": "c31919d71f370714433e10a98b6d069b6bfe8eace207ff9318d7580fd3d4df9d",
+    "accuracy.tex": "c9dd3249535848f434f0759b877f196ea966529387f0d5c73af5dfcb5f5813dd",
+    "view.tex": "6e58d6c1ae6c5a4884cd542a58a6d4055a5706a4c82be7867a28c9e40c95dfbd",
+    "comparisons.tex": "b878a174457a3b18fa7299e2944de459ef3993ae25aee7b90d85da1b605ff8ea",
+    "values.tex": "89af776fcdaa719f86b505a3d3ec777ee5ca194db3feb3df9a1218b00bf6ffb2"
+  }
+}

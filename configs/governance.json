@@ -1,0 +1,21 @@
+{
+  "study_id": "aris63-vision",
+  "working_question": "Does chronological order affect local admission control and the risk of accepted predictions under a fixed multiset of visual inputs?",
+  "approval_boundaries": {
+    "paid_compute": false,
+    "paid_api": false,
+    "new_login": false,
+    "public_release": false
+  },
+  "aris": {
+    "repository": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+    "pin": "ae2e4ae49d12ed8cce01f4927c43c7ade97271df",
+    "distribution": "Codex-native",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "persistent",
+    "auto_proceed": true,
+    "requested_research_effort": "beast",
+    "requested_reviewer_difficulty": "nightmare",
+    "venue": "CVPR coursework"
+  }
+}

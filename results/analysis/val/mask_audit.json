@@ -1,0 +1,14 @@
+{
+  "split": "val",
+  "controller_manifest_sha256": "272297a1957bed16520c6624c04d3e5bc763dd7a4d2fd6e1bb076adb1c10c225",
+  "audit_code_sha256": "f613e9146c1560c1b757dd9009f891b37daf84a49affe6a422289030896fa159",
+  "streams": 26880,
+  "pairs": 13440,
+  "individual_mask_bits": 131712000,
+  "blocks": 2634240,
+  "contingency_counts": 107520,
+  "fixed_stream_masks": 1920,
+  "n_per_stream": 4900,
+  "distinct_origin_assignments_per_dataset": 1,
+  "status": "passed"
+}

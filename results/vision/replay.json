@@ -1,0 +1,417 @@
+{
+  "matches": 36,
+  "result": "all arrays byte-identical",
+  "timing_scope": "Separately measured, not expected to agree. Each stage_s is per-job wall time, excluding process startup and IDX loading. Epoch times are included in stage_s. Batch timing scope: see summary.json.",
+  "timings": {
+    "fashion_s0_pilot": {
+      "primary": {
+        "epoch_s": [
+          0.139697434000027
+        ],
+        "median_batch_ms": 0.403368,
+        "stage_s": 0.7114691689999972
+      },
+      "replay": {
+        "epoch_s": [
+          0.14057792700009486
+        ],
+        "median_batch_ms": 0.434755,
+        "stage_s": 0.719491693000009
+      }
+    },
+    "fashion_s0_test": {
+      "primary": {
+        "epoch_s": [],
+        "median_batch_ms": 0.635978,
+        "stage_s": 1.2974351569998817
+      },
+      "replay": {
+        "epoch_s": [],
+        "median_batch_ms": 0.42446,
+        "stage_s": 1.2155241630000546
+      }
+    },
+    "fashion_s0_val": {
+      "primary": {
+        "epoch_s": [
+          1.4372135349999553,
+          1.3818923840000252,
+          1.2836759690000008,
+          1.3717461420000063
+        ],
+        "median_batch_ms": 0.388395,
+        "stage_s": 6.120340116999955
+      },
+      "replay": {
+        "epoch_s": [
+          1.400676126999997,
+          1.467085816000008,
+          1.5365503719999651,
+          1.3532182680000915
+        ],
+        "median_batch_ms": 0.406001,
+        "stage_s": 6.392171448999989
+      }
+    },
+    "fashion_s1_test": {
+      "primary": {
+        "epoch_s": [],
+        "median_batch_ms": 0.388145,
+        "stage_s": 1.1190996990001167
+      },
+      "replay": {
+        "epoch_s": [],
+        "median_batch_ms": 0.419582,
+        "stage_s": 1.2216699019998032
+      }
+    },
+    "fashion_s1_val": {
+      "primary": {
+        "epoch_s": [
+          1.3780122880000363,
+          1.5350338089999696,
+          1.9320158220000394,
+          1.4892430080000167
+        ],
+        "median_batch_ms": 0.432492,
+        "stage_s": 7.068257143000096
+      },
+      "replay": {
+        "epoch_s": [
+          1.7093345830000999,
+          1.6121820599998955,
+          1.6224617700002,
+          1.6327435769999283
+        ],
+        "median_batch_ms": 0.399401,
+        "stage_s": 7.236160303000133
+      }
+    },
+    "fashion_s2_test": {
+      "primary": {
+        "epoch_s": [],
+        "median_batch_ms": 0.396187,
+        "stage_s": 1.245210643000064
+      },
+      "replay": {
+        "epoch_s": [],
+        "median_batch_ms": 0.410759,
+        "stage_s": 1.1499502960000427
+      }
+    },
+    "fashion_s2_val": {
+      "primary": {
+        "epoch_s": [
+          1.595630366000023,
+          1.8883236589999797,
+          2.0836715249999997,
+          2.0181329519999736
+        ],
+        "median_batch_ms": 0.549969,
+        "stage_s": 8.308674174999965
+      },
+      "replay": {
+        "epoch_s": [
+          1.5467191230000026,
+          1.764281801999914,
+          1.678327391000039,
+          1.594896044000052
+        ],
+        "median_batch_ms": 0.412622,
+        "stage_s": 7.223140141000158
+      }
+    },
+    "fashion_s3_test": {
+      "primary": {
+        "epoch_s": [],
+        "median_batch_ms": 0.41171,
+        "stage_s": 1.0991007520001403
+      },
+      "replay": {
+        "epoch_s": [],
+        "median_batch_ms": 0.414524,
+        "stage_s": 1.3246343490000072
+      }
+    },
+    "fashion_s3_val": {
+      "primary": {
+        "epoch_s": [
+          1.7832564249999905,
+          1.6800322169999617,
+          1.9343466909999734,
+          1.8449749740000243
+        ],
+        "median_batch_ms": 0.573254,
+        "stage_s": 7.906293645000005
+      },
+      "replay": {
+        "epoch_s": [
+          1.6425940110000283,
+          1.602897318000032,
+          1.7895522419998997,
+          1.6033314819999305
+        ],
+        "median_batch_ms": 0.421565,
+        "stage_s": 7.270564100000001
+      }
+    },
+    "fashion_s4_test": {
+      "primary": {
+        "epoch_s": [],
+        "median_batch_ms": 0.400944,
+        "stage_s": 1.1879935609999848
+      },
+      "replay": {
+        "epoch_s": [],
+        "median_batch_ms": 0.388535,
+        "stage_s": 1.1439398749998873
+      }
+    },
+    "fashion_s4_val": {
+      "primary": {
+        "epoch_s": [
+          1.6885365059999913,
+          1.894831016000012,
+          1.5557113649999792,
+          1.3556796560000066
+        ],
+        "median_batch_ms": 0.402566,
+        "stage_s": 7.10122125800001
+      },
+      "replay": {
+        "epoch_s": [
+          1.578708542999948,
+          1.6370712749999257,
+          1.6509264490000533,
+          1.6039433250000457
+        ],
+        "median_batch_ms": 0.425061,
+        "stage_s": 7.184330733000024
+      }
+    },
+    "mnist_s0_pilot": {
+      "primary": {
+        "epoch_s": [
+          0.1339242889999923
+        ],
+        "median_batch_ms": 0.427304,
+        "stage_s": 1.5361211829999775
+      },
+      "replay": {
+        "epoch_s": [
+          0.1843919629998254
+        ],
+        "median_batch_ms": 0.439072,
+        "stage_s": 1.7028910730000462
+      }
+    },
+    "mnist_s0_test": {
+      "primary": {
+        "epoch_s": [],
+        "median_batch_ms": 0.41121,
+        "stage_s": 1.2413552049999907
+      },
+      "replay": {
+        "epoch_s": [],
+        "median_batch_ms": 0.401555,
+        "stage_s": 1.077499853999825
+      }
+    },
+    "mnist_s0_val": {
+      "primary": {
+        "epoch_s": [
+          1.9374467600000571,
+          1.7716553709999516,
+          1.6226892140000473,
+          1.4719447169999285
+        ],
+        "median_batch_ms": 0.43869,
+        "stage_s": 9.498672344000056
+      },
+      "replay": {
+        "epoch_s": [
+          1.591058657000076,
+          1.5480114989998128,
+          1.7048491389998617,
+          1.4345861599999807
+        ],
+        "median_batch_ms": 0.415075,
+        "stage_s": 7.867492692000042
+      }
+    },
+    "mnist_s1_test": {
+      "primary": {
+        "epoch_s": [],
+        "median_batch_ms": 0.383618,
+        "stage_s": 1.3432088749998456
+      },
+      "replay": {
+        "epoch_s": [],
+        "median_batch_ms": 0.41128,
+        "stage_s": 1.2387239180000051
+      }
+    },
+    "mnist_s1_val": {
+      "primary": {
+        "epoch_s": [
+          1.6398526739999397,
+          1.4451817909999818,
+          1.6114993399999094,
+          1.5141260389999616
+        ],
+        "median_batch_ms": 0.456278,
+        "stage_s": 6.902488310000081
+      },
+      "replay": {
+        "epoch_s": [
+          1.7134993629999826,
+          1.5924019080000562,
+          1.8984976030001235,
+          1.6062705490001008
+        ],
+        "median_batch_ms": 0.41094,
+        "stage_s": 7.543931130999908
+      }
+    },
+    "mnist_s2_test": {
+      "primary": {
+        "epoch_s": [],
+        "median_batch_ms": 0.436958,
+        "stage_s": 1.220997018999924
+      },
+      "replay": {
+        "epoch_s": [],
+        "median_batch_ms": 0.444189,
+        "stage_s": 1.1730488609998702
+      }
+    },
+    "mnist_s2_val": {
+      "primary": {
+        "epoch_s": [
+          1.4732387190000509,
+          2.026335270000004,
+          2.16628209299995,
+          2.2262286010000025
+        ],
+        "median_batch_ms": 0.437669,
+        "stage_s": 8.767467507999982
+      },
+      "replay": {
+        "epoch_s": [
+          1.4803392920000533,
+          1.559652136000068,
+          1.4590256240001054,
+          1.3827146549999725
+        ],
+        "median_batch_ms": 0.401945,
+        "stage_s": 6.642423701000098
+      }
+    },
+    "mnist_s3_test": {
+      "primary": {
+        "epoch_s": [],
+        "median_batch_ms": 0.415867,
+        "stage_s": 1.2299452600000222
+      },
+      "replay": {
+        "epoch_s": [],
+        "median_batch_ms": 0.43782,
+        "stage_s": 1.165621425000154
+      }
+    },
+    "mnist_s3_val": {
+      "primary": {
+        "epoch_s": [
+          2.6079913410000017,
+          2.195852807999927,
+          1.7862187520000816,
+          1.7221025280000504
+        ],
+        "median_batch_ms": 0.400633,
+        "stage_s": 9.115632543999936
+      },
+      "replay": {
+        "epoch_s": [
+          1.6835598329998902,
+          1.4213677870000083,
+          1.4146597999999813,
+          1.587381354999934
+        ],
+        "median_batch_ms": 0.387814,
+        "stage_s": 6.737974150000127
+      }
+    },
+    "mnist_s4_test": {
+      "primary": {
+        "epoch_s": [],
+        "median_batch_ms": 0.598251,
+        "stage_s": 1.375476454000136
+      },
+      "replay": {
+        "epoch_s": [],
+        "median_batch_ms": 0.396568,
+        "stage_s": 1.264202632999968
+      }
+    },
+    "mnist_s4_val": {
+      "primary": {
+        "epoch_s": [
+          1.917110679000075,
+          1.8162170519999563,
+          1.4994508569999425,
+          1.446907269999997
+        ],
+        "median_batch_ms": 0.408586,
+        "stage_s": 7.676828588999911
+      },
+      "replay": {
+        "epoch_s": [
+          1.6117895120000867,
+          1.4683829079999668,
+          1.3362595390001388,
+          1.411520716000041
+        ],
+        "median_batch_ms": 0.397209,
+        "stage_s": 6.5254931649999435
+      }
+    }
+  },
+  "verified_sha256": {
+    "pilot_streams/fashion_s0_val.npz": "839d3f2ef832c35576cea7d47309b53ee975ce77839a866a0c9b41a880d608ea",
+    "pilot_streams/mnist_s0_val.npz": "350fe19395b8f72879b3ead6ca15d22a40682b6cab52c7c1706280257298bca9",
+    "pilot_weights/fashion_s0.npz": "c3bd96fd618899150a9aa7d1880dc6d8d6f4a6836f956341d42174dfc1c5305f",
+    "pilot_weights/mnist_s0.npz": "634c45f0a080d196417199798b251819a0b83ec87c5ef8df2a1dbb23cc8ee8c8",
+    "streams/fashion_s0_test.npz": "7509c0ade638d60428ea840d4591e7f45a925b323365328b14c53ed8ba9cc15a",
+    "streams/fashion_s0_val.npz": "3607c28d51b54f7c35092489a2785073368e2976104a47cb59768dce0c3e0c73",
+    "streams/fashion_s1_test.npz": "6dad63110138fc99579c4305506afed020f562b95ff8992e5a0c33d6ea05f398",
+    "streams/fashion_s1_val.npz": "68a435685b0f0efcd1f72b46811536dc312dc381c31f13e896a239fc05dee2e3",
+    "streams/fashion_s2_test.npz": "f8459f90b2a4c23201652be8f098fa0126864ae008f44565593526286a6f9930",
+    "streams/fashion_s2_val.npz": "02c176006aabbdd5ac9e297291ec889de34e7ba245e83d1fe179699250ff50b4",
+    "streams/fashion_s3_test.npz": "52311dbf123ea635c84de4ce19b9326390a86d451c217e20ec9a7152f54ccbce",
+    "streams/fashion_s3_val.npz": "6f235b339cc6283b0389e6f15877264c85919b57ad151de4e6c908ff28e6722b",
+    "streams/fashion_s4_test.npz": "99d1f02c0430f347a3f45d24586ac7c9eef899e5eee1dfbf73275659bca3bac3",
+    "streams/fashion_s4_val.npz": "17c36ac0137b8de134970ce6947c1324dc16f8471254d282088402520ee9b96b",
+    "streams/mnist_s0_test.npz": "7f6d7ece6eaf0bed37ea00b0c8dd7c7597c7d4a8e35987ea39f642ad132e2332",
+    "streams/mnist_s0_val.npz": "6db74dbe3a4b10317a047561915142988ae7b095646ee3516105b44201556d9d",
+    "streams/mnist_s1_test.npz": "b84e73d22ccce31badd4bd16067fb2acfab5417e7edc86bc09abdb738d8eedb4",
+    "streams/mnist_s1_val.npz": "c3c800652614f3b05fe27f2ddb0115ba4c5fbae6e36b21bb0e34ef0bf9c453f7",
+    "streams/mnist_s2_test.npz": "7f53cba9f61c566bf96086ec535562cdbfab66f81f731f8127c1448316026d6d",
+    "streams/mnist_s2_val.npz": "a624378eadc1ce5ba051b92a532d45ce0c314e792996c34531a87b418018885f",
+    "streams/mnist_s3_test.npz": "36cadefe1bff05ae439cad2306f8631722731041397007102111bedac3485a6d",
+    "streams/mnist_s3_val.npz": "c7b55ca8266897516612479fcb6c9254abfc98dd86e625e5d1fbce65bbbec821",
+    "streams/mnist_s4_test.npz": "d4aac56c83c9cee318c9cdf9d47ad23fb6f710f9a930bf61d2f1514e81b0f841",
+    "streams/mnist_s4_val.npz": "a586db1f8fdeb06527ca9341c5660a1ec2c97b2ef2226d7a0d105dfbc289421e",
+    "vision/fashion_split.npz": "70da0c12ee03259718ef4b6b75fb48281985825e48c74dcdd2523e207ec4d507",
+    "vision/mnist_split.npz": "4b8ae9c9a80e397eab36b3801e0a0ff51b3df0b3e9810864ba27e490c7323eeb",
+    "weights/fashion_s0.npz": "9c6f612f8bff05e3747962ad9ec23d845eecadf23fc27d43382494341adcf898",
+    "weights/fashion_s1.npz": "a7f3b7afd0e1095d01960b8e9b625e05f39438762b21c25f9a018e53d2d58ba4",
+    "weights/fashion_s2.npz": "7369401e45a486272173141377f6242f06425749c4e51b38c097171f654e7470",
+    "weights/fashion_s3.npz": "b4ea1ba89ddcd590c6ec8a39978db9a7e348230a3c78534fc3c8ad5e3d5e2ec8",
+    "weights/fashion_s4.npz": "07e59c240cc54b6fbb3abc7715821b3ac65a9fa12919be5eb88f43c01ce5adce",
+    "weights/mnist_s0.npz": "9c333d5c1cf9e6031f4cbc93aae40df3e67737b6ec36b779d750dee02986f357",
+    "weights/mnist_s1.npz": "6628e9decfbb3e35bab4f485503c1797424030c4daf0094a5c2c76ca5a8a9689",
+    "weights/mnist_s2.npz": "3c28d8a9e867fe7cfa6d539a6b874114bdf48a2e3c81eddf52a492f9ddaa3d6a",
+    "weights/mnist_s3.npz": "eb07208c7ae017ff041b11315c5049f270b8ef57e7c2f533e3e6b9951e727719",
+    "weights/mnist_s4.npz": "7767fa804f3f0f9129b807b857e86cb0a9ee1c8c8d48459d8088a7c7cac906ed"
+  }
+}

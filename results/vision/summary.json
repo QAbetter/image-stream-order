@@ -1,0 +1,345 @@
+{
+  "fashion": {
+    "clean_calibration_50_image_batch_ms": {
+      "maximum": 4.033167,
+      "mean": 0.480171064516129,
+      "median": 0.41171,
+      "minimum": 0.373713,
+      "n": 155,
+      "p95": 0.7218767999999999,
+      "sample_sd": 0.31029145085162463
+    },
+    "test": {
+      "accuracy": {
+        "blur1": {
+          "maximum": 0.8548,
+          "mean": 0.8398199999999999,
+          "median": 0.846,
+          "minimum": 0.8195,
+          "n": 5,
+          "p95": 0.85314,
+          "sample_sd": 0.013934381938213114
+        },
+        "blur2": {
+          "maximum": 0.7009,
+          "mean": 0.66636,
+          "median": 0.6676,
+          "minimum": 0.6101,
+          "n": 5,
+          "p95": 0.70078,
+          "sample_sd": 0.037725429089673725
+        },
+        "clean": {
+          "maximum": 0.8716,
+          "mean": 0.8702800000000002,
+          "median": 0.8705,
+          "minimum": 0.8683,
+          "n": 5,
+          "p95": 0.87158,
+          "sample_sd": 0.0013971399357258685
+        },
+        "noise1": {
+          "maximum": 0.8153,
+          "mean": 0.7649,
+          "median": 0.7813,
+          "minimum": 0.6884,
+          "n": 5,
+          "p95": 0.8092400000000001,
+          "sample_sd": 0.047889299431083776
+        },
+        "noise2": {
+          "maximum": 0.5314,
+          "mean": 0.48546000000000006,
+          "median": 0.4965,
+          "minimum": 0.386,
+          "n": 5,
+          "p95": 0.53054,
+          "sample_sd": 0.05886266218920105
+        },
+        "translate1": {
+          "maximum": 0.7284,
+          "mean": 0.71314,
+          "median": 0.7103,
+          "minimum": 0.7071,
+          "n": 5,
+          "p95": 0.7249800000000001,
+          "sample_sd": 0.00868061057760342
+        },
+        "translate2": {
+          "maximum": 0.3449,
+          "mean": 0.32746,
+          "median": 0.3237,
+          "minimum": 0.3086,
+          "n": 5,
+          "p95": 0.34384,
+          "sample_sd": 0.014746287668426929
+        }
+      },
+      "stage_seconds_by_seed": [
+        1.2974351569998817,
+        1.1190996990001167,
+        1.245210643000064,
+        1.0991007520001403,
+        1.1879935609999848
+      ],
+      "stage_total_seconds": 5.9488398120001875
+    },
+    "training_seconds": {
+      "maximum": 7.585758501999976,
+      "mean": 6.626392061799993,
+      "median": 6.494758542999989,
+      "minimum": 5.474528029999988,
+      "n": 5,
+      "p95": 7.517128862999971,
+      "sample_sd": 0.8260662681711998,
+      "total": 33.131960308999965
+    },
+    "val": {
+      "accuracy": {
+        "blur1": {
+          "maximum": 0.8588,
+          "mean": 0.84708,
+          "median": 0.8516,
+          "minimum": 0.8284,
+          "n": 5,
+          "p95": 0.85776,
+          "sample_sd": 0.011894200267357198
+        },
+        "blur2": {
+          "maximum": 0.7094,
+          "mean": 0.67208,
+          "median": 0.678,
+          "minimum": 0.6124,
+          "n": 5,
+          "p95": 0.70916,
+          "sample_sd": 0.04087018473165983
+        },
+        "clean": {
+          "maximum": 0.8758,
+          "mean": 0.87348,
+          "median": 0.874,
+          "minimum": 0.8692,
+          "n": 5,
+          "p95": 0.87572,
+          "sample_sd": 0.00264045450633031
+        },
+        "noise1": {
+          "maximum": 0.82,
+          "mean": 0.76932,
+          "median": 0.784,
+          "minimum": 0.694,
+          "n": 5,
+          "p95": 0.8136,
+          "sample_sd": 0.04712230894173163
+        },
+        "noise2": {
+          "maximum": 0.5372,
+          "mean": 0.49384000000000006,
+          "median": 0.51,
+          "minimum": 0.395,
+          "n": 5,
+          "p95": 0.537,
+          "sample_sd": 0.058553804317055265
+        },
+        "translate1": {
+          "maximum": 0.7324,
+          "mean": 0.72036,
+          "median": 0.7176,
+          "minimum": 0.7132,
+          "n": 5,
+          "p95": 0.73056,
+          "sample_sd": 0.007689473323967015
+        },
+        "translate2": {
+          "maximum": 0.3464,
+          "mean": 0.32767999999999997,
+          "median": 0.3264,
+          "minimum": 0.309,
+          "n": 5,
+          "p95": 0.34492,
+          "sample_sd": 0.015254245310732354
+        }
+      },
+      "stage_seconds_by_seed": [
+        6.120340116999955,
+        7.068257143000096,
+        8.308674174999965,
+        7.906293645000005,
+        7.10122125800001
+      ],
+      "stage_total_seconds": 36.50478633800003
+    }
+  },
+  "mnist": {
+    "clean_calibration_50_image_batch_ms": {
+      "maximum": 0.820256,
+      "mean": 0.4775156903225807,
+      "median": 0.428025,
+      "minimum": 0.373122,
+      "n": 155,
+      "p95": 0.693587,
+      "sample_sd": 0.1083300303182254
+    },
+    "test": {
+      "accuracy": {
+        "blur1": {
+          "maximum": 0.9719,
+          "mean": 0.9682599999999999,
+          "median": 0.9696,
+          "minimum": 0.9629,
+          "n": 5,
+          "p95": 0.97162,
+          "sample_sd": 0.0036142772444847176
+        },
+        "blur2": {
+          "maximum": 0.8031,
+          "mean": 0.73528,
+          "median": 0.7495,
+          "minimum": 0.6176,
+          "n": 5,
+          "p95": 0.8025,
+          "sample_sd": 0.07697962067976175
+        },
+        "clean": {
+          "maximum": 0.9801,
+          "mean": 0.9784200000000001,
+          "median": 0.978,
+          "minimum": 0.9767,
+          "n": 5,
+          "p95": 0.98008,
+          "sample_sd": 0.001557883179188987
+        },
+        "noise1": {
+          "maximum": 0.9669,
+          "mean": 0.9532400000000001,
+          "median": 0.9589,
+          "minimum": 0.9279,
+          "n": 5,
+          "p95": 0.9658,
+          "sample_sd": 0.015263616871502005
+        },
+        "noise2": {
+          "maximum": 0.85,
+          "mean": 0.739,
+          "median": 0.7272,
+          "minimum": 0.6379,
+          "n": 5,
+          "p95": 0.83848,
+          "sample_sd": 0.08394233139483319
+        },
+        "translate1": {
+          "maximum": 0.8946,
+          "mean": 0.8739399999999999,
+          "median": 0.8653,
+          "minimum": 0.858,
+          "n": 5,
+          "p95": 0.8942599999999999,
+          "sample_sd": 0.01831155372981769
+        },
+        "translate2": {
+          "maximum": 0.3151,
+          "mean": 0.27932,
+          "median": 0.2661,
+          "minimum": 0.2555,
+          "n": 5,
+          "p95": 0.31106,
+          "sample_sd": 0.024850392351027373
+        }
+      },
+      "stage_seconds_by_seed": [
+        1.2413552049999907,
+        1.3432088749998456,
+        1.220997018999924,
+        1.2299452600000222,
+        1.375476454000136
+      ],
+      "stage_total_seconds": 6.410982812999919
+    },
+    "training_seconds": {
+      "maximum": 8.31216542900006,
+      "mean": 7.179666375199963,
+      "median": 6.8037360619999845,
+      "minimum": 6.210659843999792,
+      "n": 5,
+      "p95": 8.22814927980005,
+      "sample_sd": 0.8832286973963182,
+      "total": 35.898331875999816
+    },
+    "val": {
+      "accuracy": {
+        "blur1": {
+          "maximum": 0.9696,
+          "mean": 0.9681599999999999,
+          "median": 0.969,
+          "minimum": 0.9666,
+          "n": 5,
+          "p95": 0.96948,
+          "sample_sd": 0.0014449913494550637
+        },
+        "blur2": {
+          "maximum": 0.8,
+          "mean": 0.72744,
+          "median": 0.7374,
+          "minimum": 0.6098,
+          "n": 5,
+          "p95": 0.7982,
+          "sample_sd": 0.07754358774263674
+        },
+        "clean": {
+          "maximum": 0.9794,
+          "mean": 0.9757200000000001,
+          "median": 0.9752,
+          "minimum": 0.974,
+          "n": 5,
+          "p95": 0.9786400000000001,
+          "sample_sd": 0.0021522081683703577
+        },
+        "noise1": {
+          "maximum": 0.9654,
+          "mean": 0.94916,
+          "median": 0.9568,
+          "minimum": 0.918,
+          "n": 5,
+          "p95": 0.9638800000000001,
+          "sample_sd": 0.018503729353835666
+        },
+        "noise2": {
+          "maximum": 0.8422,
+          "mean": 0.72592,
+          "median": 0.7168,
+          "minimum": 0.623,
+          "n": 5,
+          "p95": 0.82956,
+          "sample_sd": 0.08703420017441418
+        },
+        "translate1": {
+          "maximum": 0.8844,
+          "mean": 0.8608,
+          "median": 0.8478,
+          "minimum": 0.8448,
+          "n": 5,
+          "p95": 0.88368,
+          "sample_sd": 0.019969476708216475
+        },
+        "translate2": {
+          "maximum": 0.2974,
+          "mean": 0.26704,
+          "median": 0.259,
+          "minimum": 0.245,
+          "n": 5,
+          "p95": 0.29356,
+          "sample_sd": 0.020781915214917034
+        }
+      },
+      "stage_seconds_by_seed": [
+        9.498672344000056,
+        6.902488310000081,
+        8.767467507999982,
+        9.115632543999936,
+        7.676828588999911
+      ],
+      "stage_total_seconds": 41.961089294999965
+    }
+  },
+  "timing_scope": "Training: sum of epoch wall times, excluding initialization. Inference: per seed 5 warmup passes then 31 measurements of a 50-image clean calibration batch in RAM during the test stage. Single Torch CPU thread, forward, softmax, top-2, and argmax; no data I/O, preprocessing, device transfer, or controller. Shared VM, not service latency."
+}

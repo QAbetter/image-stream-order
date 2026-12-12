@@ -1,0 +1,122 @@
+{
+  "condition_metrics": {
+    "blur1": {
+      "accuracy": 0.9629,
+      "mean_msp": 0.9542355719298125,
+      "n": 10000,
+      "n_correct": 9629,
+      "view_sha256": "62d4773404eddaf0e92ad98f1b78c4c33eabc105d1683c54b83c008b8133cd4d"
+    },
+    "blur2": {
+      "accuracy": 0.6176,
+      "mean_msp": 0.8079891256988049,
+      "n": 10000,
+      "n_correct": 6176,
+      "view_sha256": "a409a1ef72e8301534f1720c1df99bb4d7b3ffc18416ea7536dc62b2c03a3bcf"
+    },
+    "clean": {
+      "accuracy": 0.9801,
+      "mean_msp": 0.9777460172712803,
+      "n": 10000,
+      "n_correct": 9801,
+      "view_sha256": "bc9f8f501f39b3ca61f899a2f402edf2024bde012b73223431b6bd735e47a165"
+    },
+    "noise1": {
+      "accuracy": 0.9511,
+      "mean_msp": 0.939059311002493,
+      "n": 10000,
+      "n_correct": 9511,
+      "view_sha256": "80ab282104cc269d235e8470a31d88d56d20e59c0ac113876ec6e15c13e743ab"
+    },
+    "noise2": {
+      "accuracy": 0.6379,
+      "mean_msp": 0.8236508428320288,
+      "n": 10000,
+      "n_correct": 6379,
+      "view_sha256": "bd9057030868117bd99b5c9f9f0d85777cce3e13c2b10bb5273e466440a15012"
+    },
+    "translate1": {
+      "accuracy": 0.8929,
+      "mean_msp": 0.9256499058544636,
+      "n": 10000,
+      "n_correct": 8929,
+      "view_sha256": "f676b29462b07d9ae71961494ec477483e377a4b9dc7dfecc56ae55b9f8f0253"
+    },
+    "translate2": {
+      "accuracy": 0.3151,
+      "mean_msp": 0.7913945690363645,
+      "n": 10000,
+      "n_correct": 3151,
+      "view_sha256": "43762cec47f7f22d74b3573ac6f709d716c3984c774f721a42820c62308f2c97"
+    }
+  },
+  "dataset": "mnist",
+  "environment": {
+    "interop_threads": 1,
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "torch": "2.8.0+cpu",
+    "torch_threads": 1
+  },
+  "id_sha256": "9140e019602b8628f6f4a6aac3658bf206e332a92943eb113fb2b465fecc55d6",
+  "input_sha256": {
+    "build_scores.py": "ed066a58d90ddc5dc7dc2122b83e7a607211107a8d87dda6a314e57065cace14",
+    "vision.json": "45db5eb215f8e1b10440edb69d8851c129568c5caef5023d2b11b65a70b9d6b5",
+    "vision_streams.py": "a7d106ea58960c02689e8c40378a4420b537299432b529318b9dcb7d43797958"
+  },
+  "label_sha256": "ddeff807876a9661a1110d45c266c86239a3a1b7d37da0c3716a7a683c852ff5",
+  "latency": {
+    "batch": 50,
+    "median_ms": 0.415867,
+    "min_ms": 0.379212,
+    "p95_ms": 0.6226225000000001,
+    "raw_ms": [
+      0.561616,
+      0.492883,
+      0.510248,
+      0.395916,
+      0.415867,
+      0.401535,
+      0.379652,
+      0.437509,
+      0.380393,
+      0.548597,
+      0.430939,
+      0.463278,
+      0.683629,
+      0.482226,
+      0.387404,
+      0.549668,
+      0.389878,
+      0.383858,
+      0.428025,
+      0.381695,
+      0.473964,
+      0.382847,
+      0.407223,
+      0.396307,
+      0.705423,
+      0.400894,
+      0.379212,
+      0.528756,
+      0.386602,
+      0.49148,
+      0.381685
+    ],
+    "repeats": 31,
+    "warmup": 5
+  },
+  "output_sha256": {
+    "ids": "4b8ae9c9a80e397eab36b3801e0a0ff51b3df0b3e9810864ba27e490c7323eeb",
+    "scores": "36cadefe1bff05ae439cad2306f8631722731041397007102111bedac3485a6d",
+    "weights": "eb07208c7ae017ff041b11315c5049f270b8ef57e7c2f533e3e6b9951e727719"
+  },
+  "parameters": 39546,
+  "seconds": 1.2299452600000222,
+  "seed": 3,
+  "stage": "test",
+  "status": "complete",
+  "weights_origin": "mnist_s3_val.json"
+}

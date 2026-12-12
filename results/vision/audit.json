@@ -1,0 +1,102 @@
+{
+  "fashion": {
+    "pixel_overlap": {
+      "cal_vs_test": {
+        "cal_rows": 0,
+        "shared_distinct_images": 0,
+        "test_rows": 0
+      },
+      "cal_vs_val": {
+        "cal_rows": 0,
+        "shared_distinct_images": 0,
+        "val_rows": 0
+      },
+      "repeated_rows_within": {
+        "cal": 0,
+        "test": 0,
+        "train": 0,
+        "val": 0
+      },
+      "train_vs_cal": {
+        "cal_rows": 0,
+        "shared_distinct_images": 0,
+        "train_rows": 0
+      },
+      "train_vs_test": {
+        "shared_distinct_images": 0,
+        "test_rows": 0,
+        "train_rows": 0
+      },
+      "train_vs_val": {
+        "shared_distinct_images": 0,
+        "train_rows": 0,
+        "val_rows": 0
+      },
+      "val_vs_test": {
+        "shared_distinct_images": 0,
+        "test_rows": 0,
+        "val_rows": 0
+      }
+    },
+    "test": {
+      "checked_calibration_rows": 25000,
+      "checked_predictions": 350000,
+      "confidence_max_abs_difference": 3.85448287620882e-07
+    },
+    "val": {
+      "checked_calibration_rows": 25000,
+      "checked_predictions": 175000,
+      "confidence_max_abs_difference": 3.5552288135676235e-07
+    }
+  },
+  "mnist": {
+    "pixel_overlap": {
+      "cal_vs_test": {
+        "cal_rows": 0,
+        "shared_distinct_images": 0,
+        "test_rows": 0
+      },
+      "cal_vs_val": {
+        "cal_rows": 0,
+        "shared_distinct_images": 0,
+        "val_rows": 0
+      },
+      "repeated_rows_within": {
+        "cal": 0,
+        "test": 0,
+        "train": 0,
+        "val": 0
+      },
+      "train_vs_cal": {
+        "cal_rows": 0,
+        "shared_distinct_images": 0,
+        "train_rows": 0
+      },
+      "train_vs_test": {
+        "shared_distinct_images": 0,
+        "test_rows": 0,
+        "train_rows": 0
+      },
+      "train_vs_val": {
+        "shared_distinct_images": 0,
+        "train_rows": 0,
+        "val_rows": 0
+      },
+      "val_vs_test": {
+        "shared_distinct_images": 0,
+        "test_rows": 0,
+        "val_rows": 0
+      }
+    },
+    "test": {
+      "checked_calibration_rows": 25000,
+      "checked_predictions": 350000,
+      "confidence_max_abs_difference": 4.132999732453513e-07
+    },
+    "val": {
+      "checked_calibration_rows": 25000,
+      "checked_predictions": 175000,
+      "confidence_max_abs_difference": 3.933905768915835e-07
+    }
+  }
+}

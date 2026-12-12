@@ -7,7 +7,7 @@ units from the seed specification, matches integer tokens, and checks masks.
 from __future__ import annotations
 
 import argparse
-from hashlib import file_digest
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -22,7 +22,7 @@ CELLS = ("neither", "interleaved_only", "blocked_only", "both")
 
 def digest(path):
     with path.open("rb") as stream:
-        return file_digest(stream, "sha256").hexdigest()
+        return sha256(stream.read()).hexdigest()
 
 
 def representation(cfg, split, draw, size):

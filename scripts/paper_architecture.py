@@ -91,7 +91,7 @@ def architecture(write_trace=True):
     a.plot([222,240,240],[23,23,36],lw=.9,color=GRAY)
     arrow(240,50,257,50); arrow(240,36,257,36); arrow(361,43,386,43)
     text(439,72,"True labels",7.5,True,ORANGE,"center"); arrow(439,66,439,59)
-    out = ROOT / "paper/figures"
+    out = ROOT / "build/figures"
     out.mkdir(exist_ok=True, parents=True)
     fig.savefig(out / "architecture.pdf", metadata={"CreationDate":None, "ModDate":None})
     plt.close(fig)

@@ -9,7 +9,6 @@ a separate NumPy (float64 patch matrices) forward check on spaced source rows.
     python tests/audit_release.py --split test --cache data/idx
     python tests/audit_release.py --split val --cache data/idx
     python tests/audit_release.py --split tables
-    python tests/audit_release.py --split latex
 
 Expected values are deliberately specific to the published frozen protocol.
 Use the untouched release as the default --results directory. No downloads.
@@ -22,11 +21,7 @@ import hashlib
 import itertools
 import json
 import math
-import os
 import re
-import subprocess
-import tempfile
-import zipfile
 from pathlib import Path
 import struct
 from functools import lru_cache
@@ -55,7 +50,7 @@ def read(path):
 
 def digest(path):
     with path.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
+        return hashlib.sha256(f.read()).hexdigest()
 
 
 def raw_sha(a):
@@ -594,7 +589,7 @@ def check_times(root, split, out):
 
 def check_views(counts):
     """Check all review-time strata, not just the seven printed Scan examples."""
-    p = ROOT / "reviews/view_reallocation.csv"
+    p = ROOT / "results/analysis/view_reallocation.csv"
     f = pd.read_csv(p).set_index(["dataset", "method", "assigned_view"])
     assert len(f) == 3*8*7 and f.index.is_unique
     fields = ["arrivals", "flips", "blocked_minus_interleaved_admissions",
@@ -730,7 +725,7 @@ def run(root, split, cache):
         assert digest(p) == sha, f
     report["inputs"]["analysis_diagnostics_sha256"] = digest(out / "diagnostics.json")
     if split == "test":
-        report["inputs"]["view_breakdown_sha256"] = digest(ROOT / "reviews/view_reallocation.csv")
+        report["inputs"]["view_breakdown_sha256"] = digest(ROOT / "results/analysis/view_reallocation.csv")
     report["status"] = "passed"
     return report
 
@@ -741,7 +736,7 @@ def check_tex(root):
     This is a deterministic source check, not a natural-language claim review.
     Paper rows/labels, including level names, are checked, not just multisets.
     """
-    tables = ROOT / "paper" / "tables"
+    tables = ROOT / "build" / "primary"
     out = root / "analysis"
     def data(stem, index):
         return pd.read_csv(out / (stem+".csv"), float_precision="round_trip").set_index(index)
@@ -820,7 +815,7 @@ def check_tex(root):
     cats = ("Clean","Noise 0.15","Noise 0.35","Blur 1","Blur 2","Shift 2","Shift 5")
     test("accuracy", {tag:[v[n]["test"]["accuracy"][view][k] for n in DATA
                           for k in ("mean","sample_sd")] for tag,view in zip(cats, VIEWS)})
-    views = pd.read_csv(ROOT / "reviews/view_reallocation.csv")
+    views = pd.read_csv(ROOT / "results/analysis/view_reallocation.csv")
     views = views.loc[(views.dataset == "both") & (views.method == "scan")].set_index("assigned_view")
     assert len(views) == 7 and (views.arrivals == 1344000).all()
     fields = ["flips", "blocked_minus_interleaved_admissions", "blocked_minus_interleaved_errors"]
@@ -867,78 +862,17 @@ def check_tex(root):
                 macro_count=len(macro), input_tex_sha256=inputs)
 
 
-def check_latex():
-    """Typeset the bundled source without overwriting the published files."""
-    stats = read(ROOT / "research_logs/writing/build.json")
-    archive = ROOT / "paper_source.zip"
-    assert not stats["draft"] and digest(archive) == stats["source_sha256"]
-    result = {"scope": "Independent fresh compile from paper_source.zip; exact text and raster "
-              "comparisons use the local TeX and Poppler versions. No external portability claim.",
-              "source_entries": stats["source_entries"], "paper_source_sha256": digest(archive),
-              "documents": {}}
-    with tempfile.TemporaryDirectory(prefix="paper-check-") as folder:
-        work = Path(folder)
-        with zipfile.ZipFile(archive) as z:
-            assert z.testzip() is None and len(z.filelist) == stats["source_entries"]
-            assert "FIGURE_ATTRIBUTION.md" in z.namelist()
-            for name in z.namelist():
-                f = Path(name)
-                assert not f.is_absolute() and ".." not in f.parts
-                assert (ROOT / "paper" / f).read_bytes() == z.read(name), name
-            for p in (ROOT / "paper").rglob("*.tex"):
-                assert p.relative_to(ROOT / "paper").as_posix() in z.namelist()
-            z.extractall(work)
-        for name, sha in stats["template_files"].items():
-            assert digest(work / name) == sha
-        for src, target in (("main","paper.pdf"), ("supplementary","supplementary.pdf")):
-            env = dict(os.environ, SOURCE_DATE_EPOCH="1797033600", FORCE_SOURCE_DATE="1")
-            subprocess.run(["latexmk","-pdf","-interaction=nonstopmode","-halt-on-error",src+".tex"],
-                           cwd=work, env=env, check=True, stdout=subprocess.DEVNULL)
-            log = (work / (src+".log")).read_text(errors="replace")
-            assert not re.search("Overfull |LaTeX Warning:|Package natbib Warning:|"
-                                 "Package hyperref Warning:|Missing character:", log)
-            trial, final = work / (src+".pdf"), ROOT / target
-            assert digest(final) == stats[target]["sha256"]
-            def text(path):
-                return subprocess.check_output(["pdftotext","-layout",str(path),"-"])
-            pages = text(trial).decode().rstrip("\f").split("\f")
-            assert len(pages) == stats[target]["pages"] and all(len(p.strip()) > 40 for p in pages)
-            assert text(trial) == text(final)
-            fonts = subprocess.check_output(["pdffonts",str(trial)]).decode().splitlines()[2:]
-            assert fonts and all(row.split()[-5] == "yes" for row in fonts)
-            assert not any(m in "".join(pages) for m in ("??","[?]","[VERIFY]","TODO","TBD"))
-            hashes = []
-            def raster(path, page):
-                data = subprocess.check_output(["pdftoppm","-f",str(page),"-l",str(page),
-                                                "-singlefile","-r","96",str(path)])
-                assert data.startswith(b"P6") and len(data) > 100000
-                return hashlib.sha256(data).hexdigest()
-            for page in range(1, len(pages)+1):
-                pixels = raster(trial, page)
-                assert pixels == raster(final, page)
-                hashes.append(pixels)
-            result["documents"][target] = dict(
-                released_sha256=digest(final), recompile_sha256=digest(trial),
-                byte_identical=digest(trial) == digest(final), text_identical=True,
-                pages=len(pages), embedded_fonts=len(fonts), page_rasters_identical_at_dpi=96,
-                page_sha256=hashes)
-    result["status"] = "passed"
-    return result
-
-
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Do not use -O: this audit requires assertions.")
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--split", choices=["val", "test", "tables", "latex"], required=True)
+    cli.add_argument("--split", choices=["val", "test", "tables"], required=True)
     cli.add_argument("--cache", type=Path, help="Unpacked cache folders of original IDX gzip archives")
     cli.add_argument("--results", type=Path, default=ROOT / "results")
     cli.add_argument("--out", type=Path, help="Optional path to write this audit JSON")
     args = cli.parse_args()
     with threadpool_limits(limits=1):
-        if args.split == "latex":
-            result = check_latex()
-        elif args.split == "tables":
+        if args.split == "tables":
             result = check_tex(args.results)
         else:
             result = run(args.results, args.split, args.cache)

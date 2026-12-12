@@ -6,9 +6,15 @@ root=Path(__file__).resolve().parent
 def read(name):
     with (root/name).open(encoding='utf8',newline='') as fp:
         yield from csv.DictReader(fp)
+if not __debug__:
+    raise SystemExit("Run this check without -O so that assertions are enabled.")
 data=list(read('results/controller/test/summary.csv'))
 assert len(data)==26880
-for query in read('results/analysis/comparisons.csv'):
+contrasts=list(read('results/analysis/comparisons.csv'))
+assert len(contrasts)==4 and {(r['schedule'],r['baseline']) for r in contrasts}=={
+    (schedule,lag) for schedule in ('blocked','interleaved') for lag in ('lag1','lag4')
+}
+for query in contrasts:
     order=defaultdict(list)
     for row in data:
         if row['schedule']!=query['schedule']:continue
@@ -23,7 +29,7 @@ for query in read('results/analysis/comparisons.csv'):
     print('S2',query['schedule'],query['baseline'],f'{m*100:+.3f} [{(m-h)*100:.3f}, {(m+h)*100:.3f}] pp')
 for label,name,L,expected in [('Grayscale','mechanism_raw',14,2.310),('resnet20','transfer_raw',18,.289),('mobile','transfer_raw',18,.435)]:
     order=defaultdict(list)
-    for r in read('review-stage/'+name+'.csv'):
+    for r in read('results/extended/'+name+'.csv'):
         if label=='Grayscale':
             if r['layout']!='free' or r['dataset']=='rgb' or r['method']!='scan':continue
         elif r['model']!=label: continue

@@ -52,7 +52,8 @@ def main():
             ax[col].set_xlabel(desc,fontsize=7)
             ax[col].set_xticks([]);ax[col].set_yticks([])
             for s in ax[col].spines.values():s.set_color("#A9BBCC");s.set_linewidth(.6)
-    fig.savefig(ROOT/"paper/figures/case_images.pdf")
+    (ROOT/"build/figures").mkdir(parents=True,exist_ok=True)
+    fig.savefig(ROOT/"build/figures/case_images.pdf")
     plt.close(fig)
 
 if __name__=="__main__":

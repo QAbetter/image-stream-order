@@ -64,7 +64,8 @@ def main():
             episode_wrong_b_only=int(flip.sum())))
     ids = pd.DataFrame(records)
     obs = pd.concat(all_blocks)
-    out = ROOT/"results/analysis"
+    out = ROOT/"build/statistics"
+    out.mkdir(parents=True,exist_ok=True)
     ids.to_csv(out/"case_ids.csv",index=False,float_format="%.15g")
     obs.to_csv(out/"case_blocks.csv",index=False,float_format="%.15g")
     print(ids.to_string(index=False))
@@ -94,7 +95,8 @@ def main():
     hh,ll = axes[0].get_legend_handles_labels()
     fig.legend(hh,ll,loc="upper center",bbox_to_anchor=(.5,1.04),ncol=3,frameon=False,
                fontsize=7.8,handlelength=1.35)
-    fig.savefig(ROOT/"paper/figures/cases.pdf",metadata={"CreationDate":None,"ModDate":None})
+    (ROOT/"build/figures").mkdir(parents=True,exist_ok=True)
+    fig.savefig(ROOT/"build/figures/cases.pdf",metadata={"CreationDate":None,"ModDate":None})
     plt.close(fig)
 
 if __name__=="__main__":

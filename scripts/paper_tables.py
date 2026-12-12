@@ -1,7 +1,7 @@
 """Turn the locked test result files into CVPR table rows, values and a figure."""
 from pathlib import Path
 import json
-import shutil
+from analyze import make_figures
 
 import matplotlib
 matplotlib.use("Agg")
@@ -11,8 +11,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 A = ROOT / "results/analysis"
-P = ROOT / "paper"
-T = P / "tables"
+P = ROOT / "build"
+T = P / "primary"
 FIG = P / "figures"
 CFG = json.loads((ROOT / "configs/controllers.json").read_text())
 METHODS = CFG["primary"]
@@ -72,8 +72,7 @@ def turnover(f):
 def main():
     T.mkdir(exist_ok=True,parents=True)
     FIG.mkdir(exist_ok=True,parents=True)
-    for fig in ["coverage_contrasts.pdf", "local_vs_global.pdf"]:
-        shutil.copyfile(ROOT / "figures" / fig, FIG / fig)
+    make_figures(pd.read_csv(A/"main.csv"), pd.read_csv(A/"comparisons.csv"), FIG)
     d=pd.read_csv(A/"main.csv").set_index(["schedule","method"])
     f=pd.read_csv(A/"flips.csv").set_index("method")
     c=pd.read_csv(A/"comparisons.csv").set_index(["schedule","baseline"])
@@ -178,7 +177,7 @@ def main():
     changes=pd.read_csv(A/"paired_deltas.csv")
     ch=changes[(changes.baseline=="lag4") & (changes.schedule==B)]
     print(ch.groupby(["dataset","target","score"]).delta.mean()*100)
-    view=pd.read_csv(ROOT / "reviews/view_reallocation.csv")
+    view=pd.read_csv(ROOT / "results/analysis/view_reallocation.csv")
     view = view[(view.dataset=="both") & (view.method=="scan")].set_index("assigned_view")
     assert len(view)==7 and (view.arrivals==960*1400).all()
     views=[]

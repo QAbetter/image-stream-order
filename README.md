@@ -1,88 +1,64 @@
 # When Better Coverage Tracking Admits More Errors
 
 **A Fixed-Prediction Study of Image Stream Order**  
-Jiapeng Wang · English coursework paper · CVPR 2026 format
+Jiapeng Wang · CVPR 2026 format · [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) coursework
 
-This repository contains the experimental code and archived results for a study of selective image classification. It was developed with [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep). Each replay holds predictions fixed and changes the order in which images reach an admission gate. On the tested schedules, longer segments reduce the local coverage gap while increasing the number of wrong admissions. The schedules are synthetic. The two color models share their evaluation images.
+Does tracking an admission quota more closely also reduce errors? We held predictions and block membership fixed and changed the order of image blocks. Longer segments brought coverage closer to its target while more incorrect predictions passed the gate.
 
-## Check the main results
+| Fixed Scan policy, long minus short | Local coverage gap (percentage points) | Extra errors per 100 arrivals |
+|---|---:|---:|
+| MNIST and Fashion-MNIST, 14 vs. 1 block | −6.505 | +2.310 |
+| ResNet-20, 18 vs. 1 block | −1.386 | +0.289 |
+| MobileNetV2 ×0.5, 18 vs. 1 block | −2.366 | +0.435 |
 
-With Python 3.10 or later, run the following command from this directory. It uses the standard library and archived CSV files. No network access, training, GPU or package installation is required.
+These comparisons use synthetic orders. Both color models share their evaluation images. The intervals quantify variation across orders conditional on the fixed inputs and models. Switching policies on the same stream can give different results.
+
+## Quick check
+
+From the repository root, use Python 3.10 or newer. This read-only command requires only the standard library.
 
 ```sh
 python check_results.py
 ```
 
-This command recomputes the four paired Table S2 intervals using the archived critical value and checks the Table 3 changes in wrong admissions. Expected changes per 100 arrivals are +2.310 on grayscale, +0.289 on ResNet-20 and +0.435 on MobileNetV2.
+It reads the archived stream records, checks the four simultaneous intervals in Table S2 using the saved critical value, and recomputes the three Table 3 effects above.
 
-## Where to find the evidence
+## Verify the paper from frozen scores
 
-| Paper component | Files |
-|---|---|
-| Policies, scheduling and metrics | [src](src), [configs](configs) |
-| Training and inference | [build_scores.py](scripts/build_scores.py), [vision_streams.py](src/vision_streams.py), [rgb.py](review-stage/rgb.py) |
-| Original protocol | [Study plan](research_logs/STATISTICAL_PLAN.md), [controller runner](scripts/run_controllers.py), [analysis](scripts/analyze.py) |
-| Original results | [Per-stream records](results/controller/test), [aggregates](results/analysis), [score caches](results/streams) |
-| Order, severity, persistence and transfer | [Replay programs and records](review-stage) |
-| Figure 5 and Table S18 | [Target-specific analysis](CVPR2026/scripts/target_split.py) |
-| Tables S19–S23 | [Additional controls](CVPR2026/final_review/scripts) |
-| Reference table values and macros | [Expected LaTeX fragments](expected) |
-
-## Replay from archived scores
-
-The analysis environment used Python 3.10.11 on Windows. The following checks read the saved outputs.
+Use a fresh environment with Python 3.10. The commands below need no GPU, training or image downloads. The paper check generates its own working files under `build/`.
 
 ```sh
 python -m pip install -r requirements-replay.txt
-python -B review-stage/verify.py
-python -B review-stage/verify_transfer.py
+python experiments/verify.py
+python experiments/verify_transfer.py
+python scripts/check_paper.py
 ```
 
-To rebuild the target analysis and the post hoc controls, use a working copy. These commands write to the CVPR2026 subdirectories. Compare generated TeX rows with the matching files in expected/.
+For full validation and test mask audits and an independent regeneration of the extension tables, run the following longer checks.
 
 ```sh
-python CVPR2026/scripts/target_split.py
-python CVPR2026/final_review/scripts/window_controls.py
-python CVPR2026/final_review/scripts/paired_controls.py
-python CVPR2026/final_review/scripts/quota_check.py
-python CVPR2026/final_review/scripts/weak_check.py
-python CVPR2026/final_review/scripts/policy_check.py
+python tests/audit_release.py --split val
+python tests/audit_release.py --split test
+python scripts/replay_extensions.py
 ```
 
-For a complete extension replay run these commands first in a disposable copy. They regenerate the recorded CSV files.
+The extension runner compares the regenerated CSVs with the archive in a temporary directory. The [reproduction guide](experiments/README.md) covers CPU training, model inference, unit tests and the mapping from the paper's original paths to this repository.
 
-```sh
-python review-stage/replay.py validation
-python review-stage/replay.py test
-python review-stage/severity.py
-python review-stage/mechanism.py
-python review-stage/uncertainty.py
-python review-stage/transfer.py
-python scripts/paper_extension.py
-```
+## Repository map
 
-## Original experiments
+| Directory | Contents |
+|---|---|
+| [src](src) and [configs](configs) | Classifiers, stream construction, admission policies, metrics and frozen settings |
+| [scripts](scripts) | Training, controller evaluation, statistical analysis, figure generation and reproducibility checks |
+| [experiments](experiments) | Ablations, transfer, intact-block replays and post hoc controls |
+| [results](results) | Frozen scores, grayscale weights, per-stream records and summary tables |
+| [tests](tests) | Regression tests, independent audits and expected paper rows |
+| [refine-logs](refine-logs) and [research_logs](research_logs) | Original study plans and SHA-256 inputs used by the frozen runners |
 
-The original grayscale environment used Linux, Python 3.12.16, the dependencies in requirements.txt and CPU PyTorch 2.8.0. Run the following from the repository root in a separate environment. The build uses a new replay/ directory and downloads the original public datasets.
+## Results and interpretation
 
-```sh
-python -m pip install -r requirements.txt
-python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-python -m unittest discover -s tests -v
-python scripts/build_scores.py --stage pilot --download --out replay
-python scripts/build_scores.py --stage val --out replay
-python scripts/build_scores.py --stage test --download --out replay
-python scripts/run_controllers.py --split val --streams replay/streams --out replay/controller
-python scripts/run_controllers.py --split test --streams replay/streams --out replay/controller
-python scripts/analyze.py --split val --results replay
-python scripts/analyze.py --split test --results replay
-python scripts/audit_decisions.py --split test --results replay
-python scripts/whole_block_control.py --streams replay/streams --output replay/analysis/whole_block_control.csv
-python scripts/summarize_whole_block.py --input replay/analysis/whole_block_control.csv
-```
+- [Table 1](results/analysis/main.csv) and [Table S2](results/analysis/comparisons.csv) summarize the grayscale experiment. Four planned comparisons use 24 order means with Bonferroni adjustment.
+- [Order sensitivity](results/extended/reference.csv), [persistence](results/extended/mechanism_raw.csv) and [source transfer](results/extended/transfer_raw.csv) supply the paired analyses. The persistence endpoints use 12 paired orders. Tables S19–S23 are post hoc checks.
+- [Per-view counts](results/analysis/view_reallocation.csv) trace which examples changed admission status. The offline matched quota uses the full stream and cannot establish online performance at equal throughput.
 
-For optional RGB inference, see the [reproduction notes](review-stage/REPRODUCE.md). The archived RGB runs used Python 3.9.25, CPU PyTorch 2.8.0, torchvision 0.23.0 and NumPy 2.0.2. Obtain original image collections and RGB model weights from their providers. The repository includes model outputs, IDs and labels used in the analyses. The [project license](LICENSE) covers project code. Third-party datasets and checkpoints retain their own terms.
-
-## Interpretation
-
-The four primary comparisons use 24 order means and Bonferroni adjustment. The exploratory persistence intervals describe 12 paired orders conditional on the images and classifiers. An offline quota ranks the full stream and cannot establish online performance at matched throughput. The discussion section of the paper covers the limits of the design.
+The [license](LICENSE) applies to project software. Original images and external RGB weights are obtained separately under their providers' terms. The [RGB fetch script](experiments/fetch_rgb.py) lists the public sources.

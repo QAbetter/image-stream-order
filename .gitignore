@@ -17,7 +17,6 @@ build/
 *.out
 *.toc
 *.synctex.gz
-research_logs/native_preflight.jsonl
-research_logs/native_preflight.md
-!results/vision/*.log
-!reviews/replay_policy_masks.log
+replay/
+paper/
+figures/

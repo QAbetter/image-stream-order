@@ -10,7 +10,7 @@ import numpy as np
 
 def digest(path):
     with path.open('rb') as f:
-        return hashlib.file_digest(f, 'sha256').hexdigest()
+        return hashlib.sha256(f.read()).hexdigest()
 
 
 def compare(original, replay):

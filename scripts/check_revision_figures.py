@@ -18,7 +18,7 @@ TCRIT = 2.200985160082949
 A = {"Gray": "reference", "Res": "natural", "Mobile": "mobile"}
 
 def read(stem):
-    with (ROOT / "review-stage" / (stem + ".csv")).open(newline="", encoding="utf-8-sig") as f:
+    with (ROOT / "results/extended" / (stem + ".csv")).open(newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 def est(xs):
@@ -88,7 +88,7 @@ def main():
         expect=points.pop(key)
         assert all(abs(a-b)<1e-12 for a,b in zip(row["mean_lo_hi"],expect)),(key,row,expect)
     assert not points
-    tex=(ROOT/"paper/tables/extension_values.tex").read_text()
+    tex=(ROOT/"build/tables/extension_values.tex").read_text()
     macros=dict(re.findall(r"\\newcommand\{\\(Ext\w+)\}\{([+-]?\d+\.\d+)\}",tex))
     vals={}
     for p in A:

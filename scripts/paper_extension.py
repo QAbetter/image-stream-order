@@ -29,7 +29,7 @@ import pandas as pd
 from scipy.stats import t
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC, PAPER = ROOT / "review-stage", ROOT / "paper"
+SRC, PAPER = ROOT / "results/extended", ROOT / "build"
 PANELS = {"Gray": "Grayscale", "Res": "ResNet-20", "Mobile": r"MobileNetV2 $\times$0.5"}
 FILES = {"Gray": "reference", "Res": "natural", "Mobile": "mobile"}
 MODELS = {"Res": "resnet20", "Mobile": "mobile"}
@@ -289,10 +289,28 @@ def main_tables(tables, pairs, means, series):
             row("Panel", "$F$", "$B/B'$", "$I/I'$", "Cross", r"$100\widehat S$ [95\% CI]",
                 "$B$", "$I$", "$B$", "$I$"),
         ], layout, label="layout-effect")
+    # Table 3 also contains the two archived fixed-window controls.
+    controls = data("mechanism_raw").query("layout == 'free' and method == 'lag4'").copy()
+    controls["residual"] = controls.wrong - controls.coverage * controls.error
+    transfer.extend([r"\midrule", r"\multicolumn{5}{@{}l}{\lagfour{} (fixed window)} \\"])
+    for panel, end in (("Gray", 14), ("Res", 18)):
+        group = controls[(controls.dataset == "rgb") == (panel == "Res")]
+        require(len(group) == (1920 if panel == "Gray" else 240), "Invalid Lag-4 sweep")
+        endpoints = group.groupby(["L", "order"])[["gap", "wrong", "residual"]].mean()
+        changes = endpoints.loc[end] - endpoints.loc[1]
+        transfer.append(row(PANELS[panel], f"${end}-1$", ci(changes.gap),
+                            ci(changes.wrong), ci(changes.residual)))
+    levels = data("transfer_raw").groupby(["model", "L"]).wrong.mean()
+    tables["levels"] = "".join(
+        r"\newcommand{" + "\\" + prefix + suffix + "W}{" + pc(levels.loc[model, length]) + "}\n"
+        for model, prefix in [("resnet20", "Res"), ("mobile", "Mob")]
+        for length, suffix in [(1, "Short"), (18, "Long")]
+    )
     tables["transfer"] = floating(
         "transfer",
         r"\textbf{Longest minus shortest segment under free scheduling.} "
-        r"Each row compares the same \scan{} policy and intact blocks at two nominal lengths $\ell$. "
+        r"Each row holds the policy and blocks fixed. The first three rows use \scan{}. "
+        r"The last two use \lagfour{} where available. "
         r"The local gap falls, but wrong admissions rise even after subtracting the net volume term. "
         r"Brackets give pointwise conditional 95\% intervals over 12 paired orders, not new image samples.",
         "lcrrr", [
